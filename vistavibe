@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VISTAS VIBE — UAE Premium Auto</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:       #f8f5ef;
+  --bg2:      #f1ece1;
+  --dark:     #0e0c09;
+  --surface:  #ffffff;
+  --border:   #e0d8cc;
+  --sand:     #c4a97a;
+  --sand2:    #e8d5b0;
+  --sand3:    #f5ede0;
+  --teal:     #1a6b6b;
+  --teal2:    #24918f;
+  --rust:     #b84c2e;
+  --text:     #1a1714;
+  --muted:    #8a7d6e;
+  --light:    #bfb5a8;
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --body:     'Outfit', sans-serif;
+  --mono:     'DM Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--sand);border-radius:2px;}
+input,select,textarea,button{font-family:var(--body);}
+ 
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+ 
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  background:rgba(248,245,239,0.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+.logo{
+  display:flex;align-items:baseline;gap:0.3rem;
+  text-decoration:none;
+}
+.logo-main{
+  font-family:var(--serif);font-size:1.7rem;font-weight:700;
+  color:var(--dark);letter-spacing:0.04em;
+}
+.logo-sub{
+  font-family:var(--mono);font-size:0.62rem;color:var(--sand);
+  text-transform:uppercase;letter-spacing:0.18em;margin-left:0.2rem;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{
+  font-size:0.82rem;font-weight:500;color:var(--muted);
+  text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:1.5px;background:var(--sand);transform:scaleX(0);
+  transform-origin:left;transition:transform .25s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-actions{display:flex;align-items:center;gap:1rem;}
+.nav-flag{font-size:1.1rem;}
+.btn-nav{
+  background:var(--dark);color:#f8f5ef;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;padding:0.6rem 1.4rem;
+  border:none;cursor:pointer;transition:all .2s;
+}
+.btn-nav:hover{background:var(--teal);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s;}
+ 
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 4rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-pattern{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(196,169,122,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,169,122,0.08) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.hero-glow{
+  position:absolute;right:-10%;top:-10%;
+  width:70vw;height:70vw;max-width:900px;max-height:900px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(196,169,122,0.15) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:750px;}
+.hero-flag{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:var(--mono);font-size:0.68rem;color:var(--teal);
+  border:1px solid rgba(26,107,107,0.25);
+  padding:0.35rem 1rem;margin-bottom:2rem;
+  background:rgba(26,107,107,0.04);
+  animation:fadeUp .7s ease both;
+}
+h1.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(3.5rem,9vw,7.5rem);
+  font-weight:300;line-height:0.95;
+  letter-spacing:-0.01em;
+  animation:fadeUp .7s .1s ease both;
+}
+h1.hero-h1 em{
+  font-style:italic;color:var(--sand);
+  display:block;
+}
+h1.hero-h1 strong{font-weight:700;display:block;}
+.hero-sub{
+  font-size:1rem;color:var(--muted);line-height:1.75;
+  max-width:460px;margin:2rem 0 3rem;font-weight:300;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .3s ease both;}
+.btn-primary{
+  background:var(--dark);color:#f8f5ef;
+  font-size:0.85rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;padding:0.9rem 2.2rem;
+  border:none;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  transition:all .25s;
+}
+.btn-primary:hover{background:var(--teal);transform:translateY(-2px);}
+.btn-line{
+  background:transparent;color:var(--text);
+  font-size:0.85rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;padding:0.9rem 2.2rem;
+  border:1.5px solid var(--border);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.5rem;
+  transition:all .25s;
+}
+.btn-line:hover{border-color:var(--sand);color:var(--sand);}
+.hero-kpis{
+  position:absolute;bottom:3.5rem;right:4rem;
+  display:flex;gap:3.5rem;z-index:2;
+  animation:fadeUp .7s .4s ease both;
+}
+.kpi{}
+.kpi-n{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--sand);line-height:1;}
+.kpi-l{font-family:var(--mono);font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;margin-top:0.3rem;}
+ 
+/* ══ MARQUEE ══ */
+.marquee-wrap{
+  background:var(--dark);padding:0.75rem 0;overflow:hidden;
+}
+.marquee-track{
+  display:flex;gap:2.5rem;white-space:nowrap;
+  animation:marquee 25s linear infinite;
+}
+.marquee-track span{
+  font-family:var(--serif);font-size:1rem;font-weight:400;
+  color:rgba(248,245,239,0.5);letter-spacing:0.06em;
+}
+.marquee-track .dot{color:var(--sand);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+ 
+/* ══ SECTION BASE ══ */
+section{padding:6rem 4rem;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:var(--mono);font-size:0.65rem;color:var(--teal);
+  text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.8rem;
+}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--teal);}
+.section-h{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,4.5vw,3.8rem);
+  font-weight:400;line-height:1.05;letter-spacing:-0.01em;
+}
+.section-h em{font-style:italic;color:var(--sand);}
+.section-p{color:var(--muted);font-size:0.92rem;line-height:1.75;max-width:480px;font-weight:300;margin-top:0.75rem;}
+ 
+/* ══ INVENTORY ══ */
+#inventory{background:var(--bg2);}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;}
+.filters{display:flex;gap:0.6rem;flex-wrap:wrap;}
+.filter-btn{
+  font-family:var(--mono);font-size:0.68rem;
+  color:var(--muted);background:var(--surface);
+  border:1px solid var(--border);padding:0.45rem 1rem;
+  cursor:pointer;text-transform:uppercase;letter-spacing:0.08em;
+  transition:all .2s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--dark);color:var(--bg);border-color:var(--dark);}
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem;}
+.car-card{
+  background:var(--surface);border:1px solid var(--border);
+  overflow:hidden;cursor:pointer;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.car-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(14,12,9,0.12);border-color:var(--sand);}
+.car-img-wrap{
+  width:100%;height:210px;
+  background:linear-gradient(135deg,var(--sand3),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;position:relative;overflow:hidden;
+}
+.car-img-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.car-img-wrap .car-emoji{position:relative;z-index:1;}
+.car-ribbon{
+  position:absolute;top:1rem;left:0;z-index:2;
+  font-family:var(--mono);font-size:0.6rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.3rem 0.8rem;
+}
+.ribbon-new{background:var(--teal);color:#fff;}
+.ribbon-hot{background:var(--rust);color:#fff;}
+.ribbon-sale{background:var(--sand);color:var(--dark);}
+.car-body{padding:1.4rem;}
+.car-make{font-family:var(--mono);font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+.car-model{font-family:var(--serif);font-size:1.55rem;font-weight:600;margin:.25rem 0 .9rem;letter-spacing:.01em;}
+.car-specs{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.spec{font-size:0.74rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;}
+.car-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border);}
+.car-price{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--dark);}
+.car-aed{font-family:var(--mono);font-size:0.62rem;color:var(--muted);margin-top:1px;}
+.enquire-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-size:0.75rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;padding:.5rem 1.1rem;
+  cursor:pointer;transition:all .2s;
+}
+.enquire-btn:hover{background:var(--dark);color:var(--bg);border-color:var(--dark);}
+ 
+/* ══ POST AD ══ */
+#post-ad{background:var(--bg);}
+.post-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem;}
+.ad-type-row{display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.ad-type-pill{
+  flex:1;min-width:100px;padding:1rem .75rem;text-align:center;
+  border:1.5px solid var(--border);background:var(--surface);
+  cursor:pointer;transition:all .2s;
+}
+.ad-type-pill:hover,.ad-type-pill.sel{border-color:var(--sand);background:rgba(196,169,122,.07);}
+.ad-type-pill.sel{border-color:var(--teal);background:rgba(26,107,107,.05);}
+.pill-icon{font-size:1.4rem;margin-bottom:.3rem;}
+.pill-label{font-family:var(--mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.ad-type-pill.sel .pill-label{color:var(--teal);}
+ 
+/* Form */
+.ad-form{display:flex;flex-direction:column;gap:1rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{display:flex;flex-direction:column;gap:.45rem;}
+.fg label{font-family:var(--mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.fg input,.fg select,.fg textarea{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-size:.9rem;padding:.75rem 1rem;
+  outline:none;transition:border-color .2s;width:100%;
+  appearance:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--sand);}
+.fg textarea{resize:vertical;min-height:100px;}
+ 
+/* ── PHOTO UPLOAD ── */
+.photo-upload-section{margin-top:.25rem;}
+.photo-upload-label{font-family:var(--mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.5rem;display:block;}
+.upload-zone{
+  border:2px dashed var(--border);background:var(--surface);
+  padding:2rem 1.5rem;text-align:center;cursor:pointer;
+  transition:border-color .2s,background .2s;
+  position:relative;
+}
+.upload-zone:hover{border-color:var(--sand);background:var(--sand3);}
+.upload-zone.drag-over{border-color:var(--teal);background:rgba(26,107,107,.04);}
+.upload-zone input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+}
+.upload-icon-big{font-size:2.2rem;margin-bottom:.5rem;}
+.upload-hint{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.upload-hint strong{color:var(--text);}
+.photo-previews{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;
+  margin-top:.75rem;
+}
+.preview-thumb{
+  aspect-ratio:1;position:relative;overflow:hidden;
+  border:1px solid var(--border);background:var(--bg2);
+}
+.preview-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.thumb-remove{
+  position:absolute;top:3px;right:3px;
+  width:20px;height:20px;background:rgba(14,12,9,.75);
+  color:#fff;border:none;border-radius:50%;
+  font-size:.7rem;cursor:pointer;line-height:20px;text-align:center;
+  transition:background .15s;display:flex;align-items:center;justify-content:center;
+}
+.thumb-remove:hover{background:var(--rust);}
+.photo-count{font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:.4rem;}
+ 
+.submit-ad{
+  background:var(--dark);color:var(--bg);
+  border:none;padding:1rem;width:100%;
+  font-size:.9rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer;margin-top:.5rem;
+  transition:background .2s;
+}
+.submit-ad:hover{background:var(--teal);}
+ 
+/* Info panel */
+.ad-info-panel{background:var(--dark);color:var(--bg);padding:2.5rem;}
+.panel-title{font-family:var(--serif);font-size:1.9rem;font-weight:400;margin-bottom:.3rem;}
+.panel-title em{font-style:italic;color:var(--sand);}
+.panel-sub{font-size:.82rem;color:rgba(248,245,239,.5);margin-bottom:2rem;line-height:1.6;}
+.panel-steps{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2.5rem;}
+.ps{display:flex;gap:1rem;align-items:flex-start;}
+.ps-num{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:rgba(196,169,122,.15);border:1px solid rgba(196,169,122,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.65rem;color:var(--sand);
+}
+.ps h4{font-size:.85rem;font-weight:600;margin-bottom:.15rem;}
+.ps p{font-size:.78rem;color:rgba(248,245,239,.55);line-height:1.5;}
+.pkgs{border-top:1px solid rgba(248,245,239,.1);padding-top:1.5rem;}
+.pkgs-title{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--sand);margin-bottom:1rem;}
+.pkg-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(248,245,239,.06);font-size:.82rem;}
+.pkg-price{color:var(--sand);font-weight:600;}
+ 
+/* ══ RENTALS ══ */
+#rentals{background:var(--bg2);}
+.rentals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.rental-card{
+  background:var(--surface);border:1px solid var(--border);
+  overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.rental-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(14,12,9,.1);}
+.rental-img{
+  width:100%;height:180px;
+  background:linear-gradient(135deg,var(--sand3),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.rental-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.rental-img .r-emoji{position:relative;z-index:1;}
+.rental-cat{
+  position:absolute;bottom:.75rem;right:.75rem;z-index:2;
+  font-family:var(--mono);font-size:.6rem;text-transform:uppercase;
+  letter-spacing:.08em;padding:.25rem .6rem;
+  background:rgba(14,12,9,.65);color:var(--sand2);
+}
+.rental-body{padding:1.25rem;}
+.r-make{font-family:var(--mono);font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.r-name{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:.2rem 0 .75rem;}
+.r-feats{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.r-feat{font-size:.7rem;color:var(--muted);background:var(--bg2);border:1px solid var(--border);padding:.2rem .55rem;}
+.r-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:.9rem;}
+.r-price{font-family:var(--serif);font-size:1.6rem;font-weight:700;}
+.r-per{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.rent-btn{
+  background:var(--teal);color:#fff;border:none;
+  font-size:.75rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:.55rem 1.2rem;
+  cursor:pointer;transition:background .2s;
+}
+.rent-btn:hover{background:var(--dark);}
+ 
+/* ══ CONSULTATION ══ */
+#consultation{background:var(--bg);}
+.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem;}
+.c-options{display:flex;flex-direction:column;gap:.75rem;margin-top:2rem;}
+.c-opt{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;transition:all .2s;
+}
+.c-opt:hover,.c-opt.active{border-color:var(--sand);background:rgba(196,169,122,.05);}
+.c-opt.active{border-color:var(--teal);background:rgba(26,107,107,.04);}
+.c-icon{font-size:1.4rem;flex-shrink:0;}
+.c-text h4{font-size:.88rem;font-weight:600;margin-bottom:.1rem;}
+.c-text p{font-size:.77rem;color:var(--muted);line-height:1.4;}
+.c-dot{
+  margin-left:auto;width:16px;height:16px;border-radius:50%;
+  border:1.5px solid var(--border);flex-shrink:0;transition:all .2s;
+}
+.c-opt.active .c-dot{background:var(--teal);border-color:var(--teal);}
+.consult-form{background:var(--dark);padding:2.5rem;}
+.cf-title{font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--bg);margin-bottom:.25rem;}
+.cf-sub{font-size:.8rem;color:rgba(248,245,239,.45);margin-bottom:2rem;}
+.cf-form{display:flex;flex-direction:column;gap:1rem;}
+.cf-form input,.cf-form select,.cf-form textarea{
+  background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.12);
+  color:var(--bg);font-size:.88rem;padding:.75rem 1rem;
+  outline:none;width:100%;transition:border-color .2s;
+}
+.cf-form input::placeholder,.cf-form textarea::placeholder{color:rgba(248,245,239,.3);}
+.cf-form input:focus,.cf-form select:focus,.cf-form textarea:focus{border-color:var(--sand);}
+.cf-form select option{background:#1a1714;}
+.cf-label{font-family:var(--mono);font-size:.63rem;color:rgba(248,245,239,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;display:block;}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+.slot{
+  background:rgba(248,245,239,.05);border:1px solid rgba(248,245,239,.1);
+  font-family:var(--mono);font-size:.68rem;color:rgba(248,245,239,.5);
+  text-align:center;padding:.5rem;cursor:pointer;transition:all .2s;
+}
+.slot:hover,.slot.sel{background:rgba(196,169,122,.15);border-color:var(--sand);color:var(--sand);}
+.cf-submit{
+  background:var(--sand);color:var(--dark);border:none;
+  padding:1rem;width:100%;font-size:.88rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  margin-top:.5rem;transition:background .2s;
+}
+.cf-submit:hover{background:var(--sand2);}
+ 
+/* ══ FOOTER ══ */
+footer{background:var(--dark);color:rgba(248,245,239,.75);padding:5rem 4rem 2rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;margin-bottom:4rem;}
+.f-brand{}
+.f-logo-main{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--bg);letter-spacing:.04em;}
+.f-logo-sub{font-family:var(--mono);font-size:.58rem;color:var(--sand);text-transform:uppercase;letter-spacing:.18em;}
+.f-desc{font-size:.82rem;line-height:1.8;color:rgba(248,245,239,.45);max-width:260px;margin-top:1rem;}
+.f-flag{margin-top:.75rem;font-size:.85rem;color:rgba(248,245,239,.4);}
+.f-col h5{font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.14em;color:var(--sand);margin-bottom:1.2rem;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.f-col a{color:rgba(248,245,239,.4);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.f-col a:hover{color:var(--bg);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid rgba(248,245,239,.07);flex-wrap:wrap;gap:1rem;}
+.f-copy{font-size:.75rem;color:rgba(248,245,239,.25);}
+.socials{display:flex;gap:.75rem;}
+.soc{
+  width:34px;height:34px;
+  background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;cursor:pointer;transition:all .2s;color:rgba(248,245,239,.45);
+  text-decoration:none;
+}
+.soc:hover{background:var(--sand);border-color:var(--sand);color:var(--dark);}
+ 
+/* ══ MODAL ══ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(14,12,9,.8);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  width:100%;max-width:460px;padding:2.5rem;position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-close{
+  position:absolute;top:1.2rem;right:1.2rem;
+  background:none;border:none;font-size:1.1rem;cursor:pointer;
+  color:var(--muted);transition:color .2s;
+}
+.modal-close:hover{color:var(--text);}
+.modal h3{font-family:var(--serif);font-size:2rem;font-weight:400;margin-bottom:.2rem;}
+.modal p{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;}
+.modal .fg{margin-bottom:.9rem;}
+.modal input,.modal select,.modal textarea{
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--text);font-size:.88rem;padding:.7rem .9rem;
+  outline:none;width:100%;transition:border-color .2s;
+}
+.modal input:focus,.modal select:focus{border-color:var(--sand);}
+.modal-submit{background:var(--dark);color:var(--bg);border:none;padding:.9rem;width:100%;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-top:.5rem;transition:background .2s;}
+.modal-submit:hover{background:var(--teal);}
+ 
+/* ══ TOAST ══ */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--dark);color:var(--bg);
+  font-size:.82rem;font-weight:600;padding:.9rem 2rem;
+  white-space:nowrap;opacity:0;transition:all .35s;pointer-events:none;z-index:4000;
+  border-left:3px solid var(--sand);
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+ 
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+ 
+/* ══ RESPONSIVE ══ */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:6rem 1.5rem 3rem;}
+  .hero-kpis{position:relative;bottom:auto;right:auto;margin-top:3rem;justify-content:flex-start;}
+  section{padding:4rem 1.5rem;}
+  footer{padding:3.5rem 1.5rem 2rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .post-wrap,.consult-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .frow{grid-template-columns:1fr;}
+}
+@media(max-width:500px){
+  .hero-kpis{gap:2rem;}
+  .photo-previews{grid-template-columns:repeat(3,1fr);}
+  .slots{grid-template-columns:repeat(2,1fr);}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+ 
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-main">Vistas Vibe</span>
+    <span class="logo-sub">Auto · UAE</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#post-ad">Sell / Post Ad</a></li>
+    <li><a href="#consultation">Consultation</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-flag">🇦🇪</span>
+    <button class="btn-nav" onclick="openModal()">Contact Us</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+ 
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-flag">🇦🇪 &nbsp;Based in the United Arab Emirates</div>
+    <h1 class="hero-h1">
+      <em>Premium</em>
+      <strong>Auto Market</strong>
+    </h1>
+    <p class="hero-sub">Buy, sell, rent and consult — Vistas Vibe connects UAE's most discerning drivers with the finest vehicles across Dubai, Abu Dhabi and beyond.</p>
+    <div class="hero-btns">
+      <a href="#inventory" class="btn-primary">Browse Inventory →</a>
+      <a href="#consultation" class="btn-line">Free Consultation</a>
+    </div>
+  </div>
+  <div class="hero-kpis">
+    <div class="kpi"><div class="kpi-n">600+</div><div class="kpi-l">Cars Listed</div></div>
+    <div class="kpi"><div class="kpi-n">2,400+</div><div class="kpi-l">Happy Clients</div></div>
+    <div class="kpi"><div class="kpi-n">10 Yrs</div><div class="kpi-l">In UAE Market</div></div>
+  </div>
+</section>
+ 
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Toyota Land Cruiser</span><span class="dot">◆</span>
+    <span>Mercedes S-Class</span><span class="dot">◆</span>
+    <span>BMW 7 Series</span><span class="dot">◆</span>
+    <span>Range Rover Vogue</span><span class="dot">◆</span>
+    <span>Porsche Cayenne</span><span class="dot">◆</span>
+    <span>Nissan Patrol</span><span class="dot">◆</span>
+    <span>Lexus LX600</span><span class="dot">◆</span>
+    <span>Audi Q8</span><span class="dot">◆</span>
+    <span>Toyota Land Cruiser</span><span class="dot">◆</span>
+    <span>Mercedes S-Class</span><span class="dot">◆</span>
+    <span>BMW 7 Series</span><span class="dot">◆</span>
+    <span>Range Rover Vogue</span><span class="dot">◆</span>
+    <span>Porsche Cayenne</span><span class="dot">◆</span>
+    <span>Nissan Patrol</span><span class="dot">◆</span>
+    <span>Lexus LX600</span><span class="dot">◆</span>
+    <span>Audi Q8</span><span class="dot">◆</span>
+  </div>
+</div>
+ 
+<!-- ══ INVENTORY ══ -->
+<section id="inventory">
+  <div class="inv-head reveal">
+    <div>
+      <div class="eyebrow">Our Inventory</div>
+      <h2 class="section-h">Featured <em>Vehicles</em></h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCars('all',this)">All</button>
+      <button class="filter-btn" onclick="filterCars('new',this)">New</button>
+      <button class="filter-btn" onclick="filterCars('used',this)">Used</button>
+      <button class="filter-btn" onclick="filterCars('luxury',this)">Luxury</button>
+      <button class="filter-btn" onclick="filterCars('suv',this)">SUV</button>
+    </div>
+  </div>
+  <div class="cars-grid" id="carsGrid"></div>
+  <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+    <button class="btn-line" onclick="toast('More vehicles loading — check back soon!')">View All Inventory</button>
+  </div>
+</section>
+ 
+<!-- ══ POST AD ══ -->
+<section id="post-ad">
+  <div class="reveal">
+    <div class="eyebrow">List Your Vehicle</div>
+    <h2 class="section-h">Post Your <em>Ad</em></h2>
+    <p class="section-p">Reach thousands of verified buyers across the UAE. Listings go live within minutes.</p>
+  </div>
+  <div class="post-wrap">
+    <!-- FORM -->
+    <div class="reveal">
+      <div class="ad-type-row" id="adTypePills">
+        <div class="ad-type-pill sel" onclick="selAdType(this)">
+          <div class="pill-icon">🚗</div><div class="pill-label">For Sale</div>
+        </div>
+        <div class="ad-type-pill" onclick="selAdType(this)">
+          <div class="pill-icon">🔑</div><div class="pill-label">For Rent</div>
+        </div>
+        <div class="ad-type-pill" onclick="selAdType(this)">
+          <div class="pill-icon">🔄</div><div class="pill-label">Exchange</div>
+        </div>
+      </div>
+ 
+      <form class="ad-form" id="adForm" onsubmit="submitAd(event)">
+        <div class="frow">
+          <div class="fg"><label>Car Make</label><input type="text" placeholder="e.g. Toyota" required/></div>
+          <div class="fg"><label>Model</label><input type="text" placeholder="e.g. Land Cruiser" required/></div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Year</label>
+            <select required>
+              <option value="">Select Year</option>
+              <option>2025</option><option>2024</option><option>2023</option>
+              <option>2022</option><option>2021</option><option>2020</option>
+              <option>2019</option><option>2018</option><option>2017</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Condition</label>
+            <select required>
+              <option value="">Select</option>
+              <option>Brand New</option><option>Excellent</option>
+              <option>Good</option><option>Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Asking Price (AED)</label><input type="number" placeholder="e.g. 185000" required/></div>
+          <div class="fg"><label>Mileage (km)</label><input type="number" placeholder="e.g. 18000"/></div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Emirate</label>
+            <select>
+              <option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option>
+              <option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Transmission</label>
+            <select><option>Automatic</option><option>Manual</option></select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Fuel Type</label>
+            <select><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select>
+          </div>
+          <div class="fg"><label>Colour</label><input type="text" placeholder="e.g. Pearl White"/></div>
+        </div>
+        <div class="fg"><label>Description</label>
+          <textarea placeholder="Describe condition, features, service history, any extras..."></textarea>
+        </div>
+        <div class="fg"><label>WhatsApp / Phone</label>
+          <input type="tel" placeholder="+971 5X XXX XXXX" required/>
+        </div>
+ 
+        <!-- PHOTO UPLOAD -->
+        <div class="photo-upload-section">
+          <span class="photo-upload-label">Photos (up to 12 images)</span>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotos(this.files)"/>
+            <div class="upload-icon-big">📸</div>
+            <div class="upload-hint">
+              <strong>Click to browse</strong> or drag & drop photos<br>
+              JPG, PNG, WEBP · Max 5 MB each · Up to 12 images
+            </div>
+          </div>
+          <div class="photo-previews" id="photoPreviews"></div>
+          <div class="photo-count" id="photoCount"></div>
+        </div>
+ 
+        <button type="submit" class="submit-ad">Post Ad Now →</button>
+      </form>
+    </div>
+ 
+    <!-- INFO PANEL -->
+    <div class="ad-info-panel reveal">
+      <div class="panel-title">Why list with <em>Vistas Vibe?</em></div>
+      <div class="panel-sub">UAE's fastest-growing online car marketplace, trusted by thousands of sellers and buyers across all seven emirates.</div>
+      <div class="panel-steps">
+        <div class="ps"><div class="ps-num">01</div><div><h4>Instant Reach</h4><p>Your ad is visible to verified buyers in Dubai, Abu Dhabi, Sharjah & beyond within minutes.</p></div></div>
+        <div class="ps"><div class="ps-num">02</div><div><h4>Verified Buyers</h4><p>All inquiries come from phone-verified users. No time-wasters, just serious buyers.</p></div></div>
+        <div class="ps"><div class="ps-num">03</div><div><h4>Free Valuation</h4><p>Not sure of the right price? Get a free market valuation from our UAE specialists.</p></div></div>
+        <div class="ps"><div class="ps-num">04</div><div><h4>Dedicated Support</h4><p>Our team guides you through every step — listing, negotiation and paperwork.</p></div></div>
+      </div>
+      <div class="pkgs">
+        <div class="pkgs-title">Listing Packages</div>
+        <div class="pkg-row"><span>Basic — 7 days</span><span class="pkg-price">FREE</span></div>
+        <div class="pkg-row"><span>Featured — 30 days</span><span class="pkg-price">AED 99</span></div>
+        <div class="pkg-row"><span>Premium — 60 days + Boost</span><span class="pkg-price">AED 249</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ RENTALS ══ -->
+<section id="rentals">
+  <div class="reveal">
+    <div class="eyebrow">Rental Fleet</div>
+    <h2 class="section-h">Drive Today, <em>Pay as You Go</em></h2>
+    <p class="section-p">Short or long-term rentals across the UAE. Self-drive or with a chauffeur. All vehicles are insured and fully serviced.</p>
+  </div>
+ 
+  <!-- Rental post button -->
+  <div style="margin:1.5rem 0 0;" class="reveal">
+    <button class="btn-line" onclick="openRentalModal()" style="font-size:.8rem;">+ Post a Rental Listing</button>
+  </div>
+ 
+  <div class="rentals-grid" id="rentalsGrid"></div>
+</section>
+ 
+<!-- ══ CONSULTATION ══ -->
+<section id="consultation">
+  <div class="consult-grid">
+    <div class="reveal">
+      <div class="eyebrow">Expert Guidance</div>
+      <h2 class="section-h">Free Car <em>Consultation</em></h2>
+      <p class="section-p">Our certified UAE market advisors offer honest, no-pressure guidance tailored to your budget, lifestyle and goals.</p>
+      <div class="c-options">
+        <div class="c-opt active" onclick="selConsult(this)">
+          <div class="c-icon">🛒</div>
+          <div class="c-text"><h4>Buying Consultation</h4><p>Find the right car for UAE roads & your budget.</p></div>
+          <div class="c-dot"></div>
+        </div>
+        <div class="c-opt" onclick="selConsult(this)">
+          <div class="c-icon">💰</div>
+          <div class="c-text"><h4>Selling Consultation</h4><p>Get a free valuation and our expert selling strategy.</p></div>
+          <div class="c-dot"></div>
+        </div>
+        <div class="c-opt" onclick="selConsult(this)">
+          <div class="c-icon">🔄</div>
+          <div class="c-text"><h4>Trade-In Consultation</h4><p>Upgrade your car — we handle the exchange seamlessly.</p></div>
+          <div class="c-dot"></div>
+        </div>
+        <div class="c-opt" onclick="selConsult(this)">
+          <div class="c-icon">🏦</div>
+          <div class="c-text"><h4>Finance Consultation</h4><p>UAE bank loans, instalments & leasing options explained.</p></div>
+          <div class="c-dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="consult-form reveal">
+      <div class="cf-title">Book a Session</div>
+      <div class="cf-sub">Receive a callback from a UAE specialist within 2 hours.</div>
+      <form class="cf-form" onsubmit="submitConsult(event)">
+        <div class="fg" style="margin-bottom:0;">
+          <span class="cf-label">Full Name</span>
+          <input type="text" placeholder="Your name" required/>
+        </div>
+        <div class="fg" style="margin-bottom:0;">
+          <span class="cf-label">WhatsApp / Phone</span>
+          <input type="tel" placeholder="+971 5X XXX XXXX" required/>
+        </div>
+        <div class="fg" style="margin-bottom:0;">
+          <span class="cf-label">Budget Range</span>
+          <select>
+            <option>Under AED 50,000</option>
+            <option>AED 50,000 – 100,000</option>
+            <option>AED 100,000 – 200,000</option>
+            <option>AED 200,000 – 500,000</option>
+            <option>Above AED 500,000</option>
+          </select>
+        </div>
+        <div class="fg" style="margin-bottom:0;">
+          <span class="cf-label">Preferred Time Slot</span>
+          <div class="slots">
+            <div class="slot sel" onclick="selSlot(this)">9:00 AM</div>
+            <div class="slot" onclick="selSlot(this)">10:30 AM</div>
+            <div class="slot" onclick="selSlot(this)">12:00 PM</div>
+            <div class="slot" onclick="selSlot(this)">2:00 PM</div>
+            <div class="slot" onclick="selSlot(this)">4:00 PM</div>
+            <div class="slot" onclick="selSlot(this)">6:00 PM</div>
+          </div>
+        </div>
+        <div class="fg" style="margin-bottom:0;">
+          <span class="cf-label">Notes</span>
+          <textarea placeholder="Any specific cars or requirements in mind?" style="min-height:70px;background:rgba(248,245,239,.06);border:1px solid rgba(248,245,239,.12);color:var(--bg);padding:.7rem 1rem;width:100%;outline:none;resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="cf-submit">Book Free Consultation →</button>
+      </form>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="f-logo-main">Vistas Vibe</div>
+      <div class="f-logo-sub">Premium Auto · UAE</div>
+      <p class="f-desc">The UAE's most trusted online car marketplace. Buy, sell, rent and consult with confidence across all seven emirates.</p>
+      <div class="f-flag">🇦🇪 &nbsp;Licensed UAE Business</div>
+    </div>
+    <div class="f-col">
+      <h5>Inventory</h5>
+      <ul>
+        <li><a href="#inventory">New Cars</a></li>
+        <li><a href="#inventory">Used Cars</a></li>
+        <li><a href="#inventory">Luxury Cars</a></li>
+        <li><a href="#inventory">SUVs & 4×4</a></li>
+        <li><a href="#inventory">Electric Vehicles</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#rentals">Car Rentals</a></li>
+        <li><a href="#post-ad">Post an Ad</a></li>
+        <li><a href="#consultation">Consultation</a></li>
+        <li><a href="#">Car Financing</a></li>
+        <li><a href="#">Insurance</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+97141234567">+971 4 123 4567</a></li>
+        <li><a href="mailto:hello@vistasvibe.ae">hello@vistasvibe.ae</a></li>
+        <li><a href="#">Dubai, UAE</a></li>
+        <li><a href="#">Sat–Thu: 9am–8pm</a></li>
+        <li><a href="#">WhatsApp Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 Vistas Vibe Auto LLC. All rights reserved. UAE.</div>
+    <div class="socials">
+      <a href="#" class="soc" title="Instagram">📸</a>
+      <a href="#" class="soc" title="Facebook">f</a>
+      <a href="#" class="soc" title="WhatsApp">💬</a>
+      <a href="#" class="soc" title="YouTube">▶</a>
+      <a href="#" class="soc" title="TikTok">♪</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- ══ CONTACT MODAL ══ -->
+<div class="modal-overlay" id="contactModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+    <h3>Get In Touch</h3>
+    <p>Our UAE team will respond within 2 hours.</p>
+    <form onsubmit="submitContact(event)">
+      <div class="fg"><label>Name</label><input type="text" placeholder="Full name" required/></div>
+      <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+971 5X XXX XXXX" required/></div>
+      <div class="fg"><label>Enquiry Type</label>
+        <select style="background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:.88rem;padding:.7rem .9rem;width:100%;outline:none;">
+          <option>Buy a Car</option><option>Sell My Car</option>
+          <option>Rent a Car</option><option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label>
+        <textarea placeholder="How can we help?" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:.88rem;padding:.7rem .9rem;width:100%;outline:none;min-height:90px;resize:vertical;"></textarea>
+      </div>
+      <button type="submit" class="modal-submit">Send Message →</button>
+    </form>
+  </div>
+</div>
+ 
+<!-- ══ RENTAL POST MODAL ══ -->
+<div class="modal-overlay" id="rentalModal" onclick="closeModalOutside(event,'rentalModal')">
+  <div class="modal" style="max-width:540px;">
+    <button class="modal-close" onclick="closeModal('rentalModal')">✕</button>
+    <h3>Post a Rental</h3>
+    <p>List your vehicle for rent across the UAE.</p>
+    <form onsubmit="submitRental(event)">
+      <div class="frow" style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem;">
+        <div class="fg"><label>Car Make</label><input type="text" placeholder="e.g. GMC" required/></div>
+        <div class="fg"><label>Model</label><input type="text" placeholder="e.g. Yukon" required/></div>
+      </div>
+      <div class="fg" style="margin-top:.9rem;"><label>Daily Rate (AED)</label><input type="number" placeholder="e.g. 350" required/></div>
+      <div class="fg" style="margin-top:.9rem;">
+        <label>Emirate</label>
+        <select style="background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:.88rem;padding:.7rem .9rem;width:100%;outline:none;">
+          <option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option>
+        </select>
+      </div>
+      <div class="fg" style="margin-top:.9rem;"><label>Description / Features</label>
+        <textarea placeholder="A/C, GPS, seating, insurance included..." style="background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:.88rem;padding:.7rem .9rem;width:100%;outline:none;min-height:80px;resize:vertical;"></textarea>
+      </div>
+ 
+      <!-- RENTAL PHOTO UPLOAD -->
+      <div class="photo-upload-section" style="margin-top:.9rem;">
+        <span class="photo-upload-label">Photos (up to 8 images)</span>
+        <div class="upload-zone" id="rentalUploadZone">
+          <input type="file" id="rentalPhotoInput" accept="image/*" multiple onchange="handleRentalPhotos(this.files)"/>
+          <div class="upload-icon-big">📸</div>
+          <div class="upload-hint"><strong>Click to browse</strong> or drag & drop · Up to 8 images</div>
+        </div>
+        <div class="photo-previews" id="rentalPreviews"></div>
+        <div class="photo-count" id="rentalPhotoCount"></div>
+      </div>
+ 
+      <div class="fg" style="margin-top:.9rem;"><label>Contact (WhatsApp)</label><input type="tel" placeholder="+971 5X XXX XXXX" required/></div>
+      <button type="submit" class="modal-submit" style="margin-top:1rem;">Submit Rental Listing →</button>
+    </form>
+  </div>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+ 
+<script>
+// ── DATA ──
+const CARS = [
+  {make:'Toyota',model:'Land Cruiser 300',year:2024,price:'AED 385,000',km:'12,000',fuel:'Petrol',trans:'Auto',type:'suv',ribbon:'new',emoji:'🛻'},
+  {make:'Mercedes-Benz',model:'S 580 AMG',year:2023,price:'AED 690,000',km:'8,500',fuel:'Petrol',trans:'Auto',type:'luxury',ribbon:'hot',emoji:'🚘'},
+  {make:'BMW',model:'X7 M60i',year:2024,price:'AED 520,000',km:'4,200',fuel:'Petrol',trans:'Auto',type:'luxury',ribbon:'new',emoji:'🚙'},
+  {make:'Nissan',model:'Patrol Platinum',year:2023,price:'AED 245,000',km:'18,000',fuel:'Petrol',trans:'Auto',type:'suv',ribbon:'sale',emoji:'🚗'},
+  {make:'Range Rover',model:'Vogue SE',year:2022,price:'AED 480,000',km:'27,000',fuel:'Petrol',trans:'Auto',type:'luxury',ribbon:'',emoji:'🚘'},
+  {make:'Porsche',model:'Cayenne GTS',year:2023,price:'AED 560,000',km:'11,000',fuel:'Petrol',trans:'Auto',type:'luxury',ribbon:'hot',emoji:'🏎️'},
+  {make:'Toyota',model:'Camry Grande',year:2024,price:'AED 128,000',km:'5,000',fuel:'Hybrid',trans:'Auto',type:'new',ribbon:'new',emoji:'🚗'},
+  {make:'Lexus',model:'LX 600 F Sport',year:2024,price:'AED 640,000',km:'3,000',fuel:'Petrol',trans:'Auto',type:'suv',ribbon:'new',emoji:'🛻'},
+  {make:'Audi',model:'Q8 55 TFSI',year:2023,price:'AED 390,000',km:'15,000',fuel:'Petrol',trans:'Auto',type:'luxury',ribbon:'',emoji:'🚙'},
+];
+ 
+const RENTALS = [
+  {make:'Toyota',name:'Corolla',cat:'Economy',icon:'🚗',price:'AED 120',feats:['A/C','GPS','Insurance','Bluetooth']},
+  {make:'Honda',name:'Accord',cat:'Comfort',icon:'🏎️',price:'AED 180',feats:['A/C','Sunroof','USB','Park Cam']},
+  {make:'GMC',name:'Yukon Denali',cat:'Premium SUV',icon:'🛻',price:'AED 650',feats:['4WD','Luxury','8 Seats','DVD']},
+  {make:'BMW',name:'5 Series',cat:'Business',icon:'🚘',price:'AED 550',feats:['M Sport','Leather','ADAS','Wireless']},
+  {make:'Mercedes',name:'G63 AMG',cat:'Luxury SUV',icon:'🚙',price:'AED 1,200',feats:['Iconic','V8','Full Option','Prestige']},
+  {make:'Kia',name:'Carnival',cat:'Family Van',icon:'🚐',price:'AED 320',feats:['11 Seats','A/C','Boot Space','Safe']},
+];
+ 
+// ── USER UPLOADED ADS ──
+let userAdPhotos = [];
+let rentalAdPhotos = [];
+ 
+function renderCars(filter='all'){
+  const g = document.getElementById('carsGrid');
+  const data = filter==='all' ? CARS : CARS.filter(c=>c.type===filter);
+  g.innerHTML = data.map(c=>`
+    <div class="car-card reveal">
+      <div class="car-img-wrap">
+        <span class="car-emoji">${c.emoji}</span>
+        ${c.ribbon?`<div class="car-ribbon ribbon-${c.ribbon}">${c.ribbon.toUpperCase()}</div>`:''}
+      </div>
+      <div class="car-body">
+        <div class="car-make">${c.make} · ${c.year}</div>
+        <div class="car-model">${c.model}</div>
+        <div class="car-specs">
+          <div class="spec">⛽ ${c.fuel}</div>
+          <div class="spec">⚙️ ${c.trans}</div>
+          <div class="spec">📍 ${c.km} km</div>
+        </div>
+        <div class="car-bottom">
+          <div>
+            <div class="car-price">${c.price}</div>
+            <div class="car-aed">Asking Price · UAE</div>
+          </div>
+          <button class="enquire-btn" onclick="toast('Enquiry sent for ${c.make} ${c.model}!')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+ 
+function renderRentals(){
+  document.getElementById('rentalsGrid').innerHTML = RENTALS.map(r=>`
+    <div class="rental-card reveal">
+      <div class="rental-img">
+        <span class="r-emoji">${r.icon}</span>
+        <span class="rental-cat">${r.cat}</span>
+      </div>
+      <div class="rental-body">
+        <div class="r-make">${r.make}</div>
+        <div class="r-name">${r.name}</div>
+        <div class="r-feats">${r.feats.map(f=>`<span class="r-feat">${f}</span>`).join('')}</div>
+        <div class="r-bottom">
+          <div>
+            <div class="r-price">${r.price}</div>
+            <div class="r-per">per day</div>
+          </div>
+          <button class="rent-btn" onclick="toast('Rental request for ${r.name} received! Our team will contact you.')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+ 
+// ── PHOTO UPLOAD ──
+function handlePhotos(files){
+  const max = 12;
+  Array.from(files).forEach(f=>{
+    if(userAdPhotos.length >= max){ toast('Max 12 photos allowed'); return; }
+    if(f.size > 5*1024*1024){ toast(`${f.name} is too large (max 5 MB)`); return; }
+    const url = URL.createObjectURL(f);
+    userAdPhotos.push({url, name:f.name});
+  });
+  renderPreviews('photoPreviews','photoCount',userAdPhotos,12,'removeAdPhoto');
+}
+ 
+function handleRentalPhotos(files){
+  const max = 8;
+  Array.from(files).forEach(f=>{
+    if(rentalAdPhotos.length >= max){ toast('Max 8 photos allowed'); return; }
+    if(f.size > 5*1024*1024){ toast(`${f.name} is too large (max 5 MB)`); return; }
+    const url = URL.createObjectURL(f);
+    rentalAdPhotos.push({url, name:f.name});
+  });
+  renderPreviews('rentalPreviews','rentalPhotoCount',rentalAdPhotos,8,'removeRentalPhoto');
+}
+ 
+function renderPreviews(previewId, countId, arr, max, removeFn){
+  const wrap = document.getElementById(previewId);
+  const count = document.getElementById(countId);
+  wrap.innerHTML = arr.map((p,i)=>`
+    <div class="preview-thumb">
+      <img src="${p.url}" alt="Photo ${i+1}"/>
+      <button class="thumb-remove" onclick="${removeFn}(${i})" title="Remove">✕</button>
+    </div>
+  `).join('');
+  count.textContent = arr.length > 0 ? `${arr.length} / ${max} photo${arr.length>1?'s':''} selected` : '';
+}
+ 
+function removeAdPhoto(i){
+  userAdPhotos.splice(i,1);
+  renderPreviews('photoPreviews','photoCount',userAdPhotos,12,'removeAdPhoto');
+}
+function removeRentalPhoto(i){
+  rentalAdPhotos.splice(i,1);
+  renderPreviews('rentalPreviews','rentalPhotoCount',rentalAdPhotos,8,'removeRentalPhoto');
+}
+ 
+// Drag-and-drop support
+['uploadZone','rentalUploadZone'].forEach(id=>{
+  const zone = document.getElementById(id);
+  if(!zone) return;
+  zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', ()=> zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e=>{
+    e.preventDefault(); zone.classList.remove('drag-over');
+    const files = e.dataTransfer.files;
+    if(id==='uploadZone') handlePhotos(files);
+    else handleRentalPhotos(files);
+  });
+});
+ 
+// ── FILTERS ──
+function filterCars(f, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCars(f);
+}
+function selAdType(el){ document.querySelectorAll('.ad-type-pill').forEach(e=>e.classList.remove('sel')); el.classList.add('sel'); }
+function selConsult(el){ document.querySelectorAll('.c-opt').forEach(e=>e.classList.remove('active')); el.classList.add('active'); }
+function selSlot(el){ document.querySelectorAll('.slot').forEach(e=>e.classList.remove('sel')); el.classList.add('sel'); }
+ 
+// ── MODALS ──
+function openModal(){ document.getElementById('contactModal').classList.add('open'); }
+function openRentalModal(){ document.getElementById('rentalModal').classList.add('open'); }
+function closeModal(id='contactModal'){ document.getElementById(id).classList.remove('open'); }
+function closeModalOutside(e, id='contactModal'){
+  if(e.target===document.getElementById(id)) closeModal(id);
+}
+ 
+// ── FORMS ──
+function submitAd(e){
+  e.preventDefault();
+  const photoMsg = userAdPhotos.length > 0 ? ` with ${userAdPhotos.length} photo(s)` : '';
+  toast(`✅ Ad submitted${photoMsg}! We'll review and publish shortly.`);
+  e.target.reset(); userAdPhotos=[];
+  renderPreviews('photoPreviews','photoCount',userAdPhotos,12,'removeAdPhoto');
+}
+function submitRental(e){
+  e.preventDefault();
+  const photoMsg = rentalAdPhotos.length > 0 ? ` with ${rentalAdPhotos.length} photo(s)` : '';
+  toast(`✅ Rental listing submitted${photoMsg}! Our team will review it.`);
+  e.target.reset(); rentalAdPhotos=[];
+  renderPreviews('rentalPreviews','rentalPhotoCount',rentalAdPhotos,8,'removeRentalPhoto');
+  closeModal('rentalModal');
+}
+function submitConsult(e){ e.preventDefault(); toast('✅ Consultation booked! A UAE specialist will call within 2 hours.'); e.target.reset(); }
+function submitContact(e){ e.preventDefault(); toast('✅ Message sent! We\'ll get back to you soon.'); closeModal('contactModal'); }
+ 
+// ── TOAST ──
+function toast(msg){
+  const t = document.getElementById('toastEl');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+ 
+// ── REVEAL ──
+function observeReveal(){
+  const els = document.querySelectorAll('.reveal:not(.vis)');
+  const obs = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); }});
+  },{threshold:0.08});
+  els.forEach(el=>obs.observe(el));
+}
+ 
+// ── HAMBURGER ──
+let mOpen=false;
+function toggleMenu(){
+  mOpen=!mOpen;
+  const nl = document.getElementById('navLinks');
+  nl.style.cssText = mOpen
+    ? 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(248,245,239,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1.5rem;z-index:850;'
+    : 'display:none;';
+}
+ 
+// ── INIT ──
+renderCars(); renderRentals(); observeReveal();
+</script>
+</body>
+</html>
+ 
